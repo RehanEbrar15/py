@@ -1,0 +1,43 @@
+# -----------------------------
+# Expense Tracker - Sem 1 Level
+# -----------------------------
+
+class Expense:
+def __init__(self, exp_type, amount):
+self.exp_type = exp_type
+self.amount = amount
+
+
+def main():
+expenses = []
+print("=== Expense Tracker ===")
+
+while True:
+exp_type = input("Enter expense type (food, travel, shopping, etc.): ")
+amount = float(input("Enter amount: "))
+
+# Create an expense object and store it
+expense = Expense(exp_type, amount)
+expenses.append(expense)
+
+# Ask if user wants to continue
+more = input("Add another expense? (yes/no): ").lower()
+if more != "yes":
+break
+
+# Summarizing expenses category-wise
+summary = {}
+
+for e in expenses:
+if e.exp_type in summary:
+summary[e.exp_type] += e.amount
+else:
+summary[e.exp_type] = e.amount
+
+print("\n=== Expense Summary ===")
+for category, total in summary.items():
+print(f"{category}: ₹{total}")
+
+
+if __name__ == "__main__":
+main()
